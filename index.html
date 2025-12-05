@@ -12,6 +12,8 @@
     <div class="flex-container">
             <h1 class="title">Welcome to the QE Christmas Website!</h1>
             <script>
+                var audio = new Audio('static/assets/music/jazzman.mp3');
+                audio.play();
                 const currentDate = new Date();
                 const christmasDate = new Date(currentDate.getFullYear(), 11, 25);
                 const timeDiff = christmasDate - currentDate;
