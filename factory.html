@@ -20,7 +20,7 @@
             <script>
                 document.getElementById('button').addEventListener('click', function() {
                     const order = document.querySelector('input').value;
-                    if(order) {
+                    if(order || localStorage.getItem('isGifted')) {
                         if(order.toLowerCase().includes('star destroyer')) {
                             window.location.href = "/stardestroyer.html";
                         } else {
@@ -30,6 +30,7 @@
                             document.getElementById('tobeedited').disabled = true;
                             document.getElementById('tobeedited').style.borderColor = "green";
                             document.getElementById('button').disabled = true;
+                            localStorage.setItem('isGifted', 'yes')
                         }
                         
                     } else {
