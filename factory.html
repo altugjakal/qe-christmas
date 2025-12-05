@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/styles.css">
+    <title>Santa's Toy Factory</title>
+</head>
+<body>
+    <div class="flex-container">
+
+            <h1 class="title">Welcome to Santa's Toy Factory!</h1>
+
+            <img src="static/assets/factory.png" alt="Santa's Toy Factory" class="responsive-image">
+
+            <input type="text" id="tobeedited" placeholder="Enter your gift order here">
+            <button type="button" id="button">Submit Order</button>
+            <p class="hint">Hint: Try ordering a "Star Destroyer"</p>
+            
+            <script>
+                document.getElementById('button').addEventListener('click', function() {
+                    const order = document.querySelector('input').value;
+                    if(order) {
+                        if(order.toLowerCase().includes('star destroyer')) {
+                            window.location.href = "/stardestroyer.html";
+                        } else {
+                            document.getElementById('tobeedited').value = "Thank you for your order of a " + order + "! Our elves will get to work on it right away.";
+                            document.getElementById('tobeedited').style.color = "green";
+                            document.getElementById('tobeedited').style.fontWeight = "bold";
+                            document.getElementById('tobeedited').disabled = true;
+                            document.getElementById('tobeedited').style.borderColor = "green";
+                            document.getElementById('button').disabled = true;
+                        }
+                        
+                    } else {
+                        document.getElementById('tobeedited').placeholder = "Please enter a gift order before submitting.";
+                    }
+                });
+            </script>
+            <p><a href="index.html">Return to the main page</a></p>
+        
+    </div>
+</body>
+</html>
